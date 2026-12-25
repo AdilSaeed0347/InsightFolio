@@ -597,3 +597,9 @@ body {
     -webkit-transform: translateZ(0);
     transform: translateZ(0);
 }
+/* Hide prices, self-given ratings and links that go nowhere */
+.gig-price,
+.gig-footer,
+.project-links a[href="#"] {
+    display: none !important;
+}

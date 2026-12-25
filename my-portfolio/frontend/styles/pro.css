@@ -1,0 +1,16 @@
+/* Shared layout for Home and Projects */
+.pro { max-width: 960px; margin: 0 auto; padding: 96px 20px 48px; line-height: 1.65; }
+.pro h1 { font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.15; margin: 0 0 12px; }
+.pro h2 { font-size: 1.4rem; margin: 56px 0 16px; text-align: left; }
+.pro h3 { margin: 0 0 6px; font-size: 1.1rem; }
+.pro a { color: #3ab4c7; }
+.pro .eyebrow { color: #3ab4c7; font-weight: 600; margin: 0 0 8px; }
+.pro .lead { font-size: 1.15rem; max-width: 640px; }
+.pro .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.pro .btn { border: 1px solid #3ab4c7; border-radius: 8px; padding: 10px 18px; text-decoration: none; font-weight: 600; }
+.pro .btn.primary { background: #3ab4c7; color: #06252b; }
+.pro .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.pro .card { border: 1px solid rgba(128,128,128,.3); border-radius: 12px; padding: 20px; }
+.pro .stack { font-size: .85rem; opacity: .75; }
+.pro ul { padding-left: 20px; }
+.pro a:focus-visible { outline: 3px solid #3ab4c7; outline-offset: 2px; }
