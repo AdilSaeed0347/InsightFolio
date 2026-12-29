@@ -18,7 +18,7 @@ from typing import Any, Dict, List
 
 logger = logging.getLogger(__name__)
 
-EMBEDDING_MODEL = "all-MiniLM-L6-v2"
+EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 PIECE_CHARS = 700
 
 _STOPWORDS = {
@@ -90,10 +90,9 @@ class UltraPreciseRetriever:
                 pieces.append(f"{doc['title']}: {piece}")
                 owner.append(i)
         try:
-            from sentence_transformers import SentenceTransformer
-            self.embedding_model = SentenceTransformer(EMBEDDING_MODEL)
-            self._piece_vectors = self.embedding_model.encode(
-                pieces, convert_to_numpy=True, normalize_embeddings=True)
+            from fastembed import TextEmbedding   # ONNX: no PyTorch, small enough for a free plan
+            self.embedding_model = TextEmbedding(EMBEDDING_MODEL)
+            self._piece_vectors = self._embed(pieces)
             self._piece_owner = owner
         except Exception as exc:
             self.embedding_model = None
@@ -154,11 +153,16 @@ class UltraPreciseRetriever:
             scores.append(score)
         return scores
 
+    def _embed(self, texts: List[str]):
+        """Unit-length vectors, so a dot product is the cosine similarity."""
+        import numpy as np
+        vectors = np.array(list(self.embedding_model.embed(texts, batch_size=8)))
+        return vectors / np.linalg.norm(vectors, axis=1, keepdims=True)
+
     def _meaning_scores(self, query: str) -> List[float]:
         if self.embedding_model is None:
             return []
-        vector = self.embedding_model.encode(
-            [query], convert_to_numpy=True, normalize_embeddings=True)[0]
+        vector = self._embed([query])[0]
         best = [0.0] * len(self.documents)
         for owner, score in zip(self._piece_owner, self._piece_vectors @ vector):
             best[owner] = max(best[owner], float(score))

@@ -24,6 +24,9 @@ jobs:
           cache: pip
           cache-dependency-path: my-portfolio/requirements.txt
       - run: pip install -r requirements.txt
+      - name: Meaning search loads
+        run: python -c "import asyncio; from services.retriever import UltraPreciseRetriever as R; r = R(); asyncio.run(r.initialize()); assert r.get_stats()['semantic_search']"
+        working-directory: my-portfolio/backend
       - run: python -m compileall -q backend
       - run: python -m unittest discover -s tests -v
         working-directory: my-portfolio/backend
