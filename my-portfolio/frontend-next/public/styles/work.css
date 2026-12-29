@@ -1,0 +1,79 @@
+/* Projects and case studies. "html body main.wk" outranks the shared theme rules. */
+html body main.wk { width:100%; min-width:0; box-sizing:border-box; max-width:1040px; margin:0 auto; padding:118px 20px 64px; line-height:1.65; text-align:left; }
+html body main.wk h1 { margin:0 0 6px; text-align:left; }
+html body main.wk h2 { margin:0 0 10px; padding:0; text-align:left; font-size:1.3rem; }
+html body main.wk h2::after, html body main.wk h2::before { content:none; }
+html body main.wk section { margin:44px 0 0; padding:0; text-align:left; box-shadow:none; }
+html body main.wk ul, html body main.wk ol { list-style:none; margin:0; padding:0; }
+html body main.wk p { margin:0 0 10px; max-width:62ch; }
+html body main.wk .wk-lead { font-size:1.15rem; }
+html body main.wk :is(a,button):focus-visible { outline:3px solid #f4a261; outline-offset:3px; }
+
+html body main.wk .wk-filter { display:flex; flex-wrap:wrap; gap:8px; margin:26px 0 14px; }
+html body main.wk .wk-filter button { min-height:40px; padding:6px 14px; border-radius:999px; border:1px solid #3d3830; background:transparent; color:#e6dfd3; font:600 .95rem "Source Sans 3",sans-serif; cursor:pointer; transition:background .2s,border-color .2s,transform .2s; }
+html body main.wk .wk-filter button:hover { border-color:#f4a261; transform:translateY(-2px); }
+html body main.wk .wk-filter button span { margin-left:4px; font-size:.8rem; color:#aba398; }
+html body main.wk .wk-filter button[aria-pressed="true"] { background:#f4a261; border-color:#f4a261; color:#11100e; }
+html body main.wk .wk-filter button[aria-pressed="true"] span { color:#11100e; }
+html body main.wk .wk-count { font-size:.95rem; color:#aba398; }
+
+html body main.wk .wk-row { position:relative; display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:32px; padding:30px 14px; border-top:1px solid #302c27; animation:wk-in .45s both; transition:background .25s; }
+html body main.wk .wk-row:hover { background:#1a1815; }
+html body main.wk .wk-row h2 { font-size:1.6rem; margin:2px 0 8px; }
+html body main.wk .wk-row h2 a { color:#f3eee6; text-decoration:none; }
+html body main.wk .wk-row:hover h2 a { color:#f4a261; }
+.wk-stretch::after { content:""; position:absolute; inset:0; }
+html body main.wk .wk-kind { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:0; font-size:.9rem; color:#aba398; }
+html body main.wk .wk-kind em { font-style:normal; border:1px solid #f4a261; color:#f4a261; border-radius:999px; padding:0 10px; }
+
+html body main.wk .wk-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
+html body main.wk .wk-tags li { background:#23201c; border:1px solid #3d3830; border-radius:999px; padding:2px 11px; font-size:.85rem; color:#e6dfd3; }
+html body main.wk .wk-tags li.on { border-color:#f4a261; color:#f4a261; }
+html body main.wk .wk-tags li:has(a) { padding:0; }
+html body main.wk .wk-tags a { display:block; padding:5px 13px; color:#e6dfd3; text-decoration:none; border-radius:999px; }
+html body main.wk .wk-tags a:hover { color:#f4a261; }
+
+html body main.wk .wk-mini { align-self:center; }
+html body main.wk .wk-mini li { border-left:2px solid #3d3830; padding:3px 0 3px 14px; font-size:.9rem; color:#aba398; transition:border-color .3s,color .3s; }
+html body main.wk .wk-row:hover .wk-mini li { border-color:#f4a261; color:#e6dfd3; }
+
+html body main.wk .wk-back { display:inline-block; margin-bottom:28px; text-decoration:none; }
+html body main.wk .wk-links { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:18px; }
+html body main.wk .wk-links a { border:1px solid #4a443b; border-radius:999px; padding:7px 18px; color:#f3eee6; font-weight:600; text-decoration:none; }
+html body main.wk .wk-links a:first-child { background:#f4a261; border-color:#f4a261; color:#11100e; }
+.wk-two { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); column-gap:40px; }
+
+html body main.wk .wk-flow { display:flex; flex-wrap:wrap; gap:26px; counter-reset:step; }
+html body main.wk .wk-flow li { position:relative; flex:1 1 140px; background:#1a1815; border:1px solid #302c27; border-radius:12px; padding:14px; color:#f3eee6; font-weight:600; }
+html body main.wk .wk-flow li::before { counter-increment:step; content:counter(step); display:block; color:#f4a261; font-size:.85rem; }
+html body main.wk .wk-flow li:not(:last-child)::after { content:"→"; position:absolute; right:-20px; top:50%; translate:0 -50%; color:#f4a261; }
+html body main.wk .wk-details li { padding:10px 0; border-bottom:1px solid #302c27; }
+
+html body main.wk .wk-bars li { display:grid; grid-template-columns:150px minmax(0,1fr) 52px; gap:12px; align-items:center; padding:5px 0; }
+html body main.wk .wk-bars i { height:10px; border-radius:6px; background:#f4a261; transform-origin:left; animation:wk-grow .8s both; }
+html body main.wk .wk-bars b { text-align:right; font-variant-numeric:tabular-nums; }
+
+.wk-gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; }
+.wk-gallery figure { margin:0; }
+.wk-gallery img { width:100%; height:320px; object-fit:contain; background:#fff; border-radius:12px; }
+.wk-gallery figcaption { font-size:.9rem; color:#aba398; margin-top:6px; }
+
+html body main.wk .wk-next { display:block; margin-top:56px; padding:22px 0; border-top:1px solid #302c27; text-decoration:none; }
+html body main.wk .wk-next span { display:block; color:#aba398 !important; font-size:.9rem; }
+html body main.wk .wk-next strong { font:700 1.5rem Sora,sans-serif; color:#f3eee6 !important; }
+html body main.wk .wk-next:hover strong { color:#f4a261 !important; }
+
+@keyframes wk-in { from { opacity:0; transform:translateY(14px); } }
+@keyframes wk-grow { from { transform:scaleX(0); } }
+
+@media (max-width:700px) {
+  html body main.wk .wk-row { grid-template-columns:1fr; padding:24px 4px; }
+  html body main.wk .wk-mini { display:none; }
+  html body main.wk .wk-filter { flex-wrap:nowrap; overflow-x:auto; margin-inline:-20px; padding:4px 20px; }
+  html body main.wk .wk-filter button { flex:none; }
+  html body main.wk .wk-flow { flex-direction:column; gap:22px; }
+  html body main.wk .wk-flow li { flex:none; }
+  html body main.wk .wk-flow li:not(:last-child)::after { content:"↓"; right:auto; left:16px; top:auto; bottom:-24px; translate:0; }
+  html body main.wk .wk-bars li { grid-template-columns:110px minmax(0,1fr) 46px; gap:8px; }
+}
+@media (prefers-reduced-motion:reduce) { html body main.wk * { animation:none !important; transition:none !important; } }

@@ -12,6 +12,8 @@ from services.safety import SafetyChecker
 from services.memory import ConversationMemory
 from config.settings import settings
 from config.fallback_answers import get_fallback_answer, DEFAULT_FALLBACK
+from utils.limits import DailyLimiter, client_ip
+import os
 
 def _generate_simple_fallback(query: str, language: str) -> str:
     if language == "ur":
@@ -24,6 +26,9 @@ router = APIRouter()
 # Initialize basic services
 safety_checker = SafetyChecker()
 conversation_memory = ConversationMemory()
+chat_limiter = DailyLimiter("chat",
+                            per_visitor=int(os.getenv("CHAT_DAILY_LIMIT", "10")),
+                            total=int(os.getenv("CHAT_DAILY_TOTAL", "300")))
 
 # Request/response models
 class ChatMessage(BaseModel):
@@ -76,6 +81,12 @@ async def chat_endpoint(request: ChatRequest, http_request: Request):
     try:
         logger.info(f"Chat request: session={request.session_id}, query='{request.query[:50]}...'")
         
+        if not chat_limiter.allow(client_ip(http_request)):
+            raise HTTPException(
+                status_code=429,
+                detail="The daily question limit is reached. Please try again tomorrow or use the contact page."
+            )
+
         # Basic safety check
         safety_result = safety_checker.check_query(request.query)
         if not safety_result.is_safe:
@@ -104,7 +115,11 @@ async def chat_endpoint(request: ChatRequest, http_request: Request):
             result = await rag_pipeline.process_query(
                 query=request.query,
                 language=request.language,
-                session_id=request.session_id
+                session_id=request.session_id,
+                conversation_history=[
+                    {"role": m.role, "content": m.content}
+                    for m in (request.conversation_history or [])
+                ],
             )
             
             # Extract results - UPDATED to handle new fields
@@ -130,6 +145,7 @@ async def chat_endpoint(request: ChatRequest, http_request: Request):
             images = []
             show_images_after_ms = 0
             response_length = None
+            retrieved_chunks = []
         
         # Calculate processing time
         processing_time = (time.time() - start_time) * 1000

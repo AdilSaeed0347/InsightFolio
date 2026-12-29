@@ -476,7 +476,7 @@ getClientFallbackAnswer(query) {
    async getBotResponse(userMessage) {
     try {
         const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 8000);
+        const timeoutId = setTimeout(() => controller.abort(), 30000);
 
         const response = await fetch(this.backendUrl, {
             method: 'POST',
@@ -684,6 +684,10 @@ getClientFallbackAnswer(query) {
         text = text.replace(/class="[^"]*">/g, '');
 
         text = this.escapeHtml(text);
+
+        // Headings (one per question in multi-question answers)
+        text = text.replace(/^#{1,4}\s+(.+?)\s*$\n*/gm,
+            '<strong style="display:block;margin:6px 0 2px">$1</strong>');
 
         // Bold text
         text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');

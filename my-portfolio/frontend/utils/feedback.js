@@ -243,7 +243,7 @@
 
     els.formView = el("div", { id: "fw-form-view", class: "fw-view" }, [
       el("h2", { id: "fw-title", class: "fw-title", text: "Share your feedback" }),
-      el("p", { class: "fw-subtitle", text: "We'd love to hear your thoughts." }),
+      el("p", { class: "fw-subtitle", text: "Tell me what works and what could be better." }),
       ratingField,
       nameField,
       messageField,
@@ -471,10 +471,7 @@
     // an animation running on a property suppresses any transition on that
     // same property — starting them together would skip the slide entirely.
     setTimeout(function () {
-      els.toggle.classList.add("fw-floating", "fw-attention");
-      setTimeout(function () {
-        els.toggle.classList.remove("fw-attention");
-      }, ATTENTION_DURATION_MS);
+      // No floating or pulsing: the button slides in once and stays still.
     }, SLIDE_IN_DURATION_MS);
   }
 

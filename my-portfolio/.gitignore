@@ -32,9 +32,23 @@ build/
 .DS_Store
 Thumbs.db
 
+# ====================================
+# Private project context (never publish)
+# ====================================
+agent.md
+AGENT.md
 
 
-Backend
+
+# Local only
+venv_old/
+memory_sessions/
+backend/memory/
+backend/memory_store/
+backend/data/limits_*.json
+qa_log.jsonl
+*.bak
+
 # Vector store (rebuilt at runtime)
 rag/vectorstore/faiss.index
 rag/vectorstore/*.index

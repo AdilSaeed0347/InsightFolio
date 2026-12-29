@@ -1,0 +1,14 @@
+/* Additions for the Next.js version. The original stylesheets are unchanged. */
+@view-transition { navigation: auto; }
+.scroll-progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; background: #3ab4c7; transform-origin: 0 50%; transform: scaleX(0); z-index: 10000; pointer-events: none; }
+.pro .card { transition: transform .25s ease, border-color .25s ease, opacity .5s ease; }
+.pro .card:hover { transform: translateY(-4px); border-color: #3ab4c7; }
+.pro .btn { transition: transform .2s ease; }
+.pro .btn:hover { transform: translateY(-2px); }
+.pro .card.pre-reveal { opacity: 0; transform: translateY(16px); }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  .pro .card, .pro .btn { transition: none; }
+  .pro .card:hover, .pro .btn:hover { transform: none; }
+}
+.nav-logo a, .nav-logo a:hover { text-decoration: none; }

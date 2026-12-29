@@ -1,0 +1,6 @@
+_backup_*/
+_compare/
+*.bak
+.env
+.env.local
+venv_old/

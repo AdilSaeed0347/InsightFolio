@@ -1,0 +1,19 @@
+/* Styles the old chatbot.js injected at runtime. */
+.chat-heading { display: block; margin: 6px 0 2px; }
+.chat-link { color: #1a73e8 !important; text-decoration: none; font-weight: 500; }
+.chat-link:hover { text-decoration: underline; }
+.message-content strong { font-weight: 600; }
+.message.bot-message, .message.user-message { position: relative; }
+.message-actions { display: flex !important; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
+.action-btn.copied { color: #10b981; }
+.source-panel.open { display: block !important; position: static !important; inset: auto !important; transform: none !important; width: 100% !important; max-height: 220px; overflow-y: auto; margin-top: 8px; padding: 8px 10px; box-sizing: border-box; background: rgba(0,0,0,.15); border-radius: 8px; box-shadow: none !important; }
+.source-chunk { padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,.08); font-size: .8rem; line-height: 1.4; overflow-wrap: break-word; }
+.source-chunk:last-child { border-bottom: none; }
+.source-score { font-weight: 600; margin-right: 6px; opacity: .8; }
+.typing-animation { display: inline-flex; gap: 3px; margin-right: 8px; }
+.typing-animation span { width: 6px; height: 6px; background: #3b82f6; border-radius: 50%; animation: typing 1.4s infinite; }
+.typing-animation span:nth-child(2) { animation-delay: .2s; }
+.typing-animation span:nth-child(3) { animation-delay: .4s; }
+@keyframes typing { 0%, 60%, 100% { transform: translateY(0); opacity: .4; } 30% { transform: translateY(-8px); opacity: 1; } }
+.typing-text { color: #6b7280; font-style: italic; }
+#micBtn.listening { background-color: #fef3c7; border-color: #f59e0b; }
